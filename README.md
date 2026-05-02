@@ -1,29 +1,19 @@
-# 👁 Guardian Eye v2.1
-> Real-time spatial intelligence & accessibility system — TSA Software Development
+# Guardian Eye v2.1
+Real-time object detection and accessibility system built for TSA Technosphere - Software Development.
 
-A multi-model computer vision system that detects objects, estimates distances, tracks movement, predicts collisions, and delivers priority voice alerts to help visually impaired users navigate their environment.
+It uses your webcam to detect objects around you, figure out how far away they are, and warn you out loud if something is getting too close. We built it with visually impaired users in mind.
 
-> ⚠️ **macOS only.** Voice alerts rely on the built-in `say` command, called from Python via `subprocess`. The app will run on other operating systems but voice output will not work.
-
----
-
-## Stack
-
-- **Detection:** YOLO-World v2s (open-vocabulary) → YOLOv8s fallback
-- **Backend:** Python 3, Flask
-- **Vision:** OpenCV, NumPy
-- **Frontend:** HTML/CSS/JS (embedded in Python, served by Flask — single file project)
-- **TTS:** macOS `say` via Python `subprocess`
+**This only works on macOS.** The voice alerts use the built-in `say` command which is a Mac-only feature. Everything else will still run on other systems but there won't be any audio.
 
 ---
 
 ## Requirements
 
 - macOS
-- Python 3.9+
-- Chrome (recommended for WebRTC)
+- Python 3.9 or higher
+- Chrome (works best for the camera)
 - A webcam
-- The following Python packages:
+- Python packages:
 
 ```bash
 pip install flask ultralytics opencv-python numpy
@@ -31,36 +21,44 @@ pip install flask ultralytics opencv-python numpy
 
 ---
 
-## Setup
+## How to run it
 
 ```bash
 python guardian_eye.py
 ```
 
-Open `http://localhost:5001` in Chrome and allow camera access.
+Then go to `http://localhost:5001` in Chrome and allow camera access when it asks.
 
 ---
 
-## Keyboard Shortcuts
+## What it does
 
-| Key | Action |
+- Detects 80+ types of objects using YOLO
+- Estimates how far away each object is using the size of its bounding box
+- Divides the camera view into a 3x3 grid so it knows where things are (left, right, ahead, etc.)
+- Tracks whether objects are moving toward you or away
+- Speaks out loud when something is getting close or is about to collide
+- Shows a live feed with labels, distances, and a zone map
+
+---
+
+## Keyboard shortcuts
+
+| Key | What it does |
 |-----|--------|
-| `S` | Force scene description |
-| `M` | Toggle mute |
+| S | Describes the current scene out loud |
+| M | Mutes/unmutes voice alerts |
 
 ---
 
-## How It Works
+## Stack
 
-Webcam frames are captured via WebRTC, sent to Flask for YOLO inference, and returned as annotated JPEGs alongside JSON detection data. Each detected object gets:
-
-- **Distance estimation** via monocular focal-length model (`dist = real_height × focal_px / pixel_height`)
-- **Zone classification** mapped onto a 3×3 spatial grid (e.g. "straight ahead", "to your left")
-- **Movement analysis** using area growth rate over a sliding window of frames
-- **Collision detection** when an object is on-course and within 3 ft, or point-blank (≤ 1 ft)
-
-Voice alerts fire with distance milestones and cooldown management to avoid alert fatigue.
+- Python / Flask - backend and serving the app
+- Ultralytics YOLO - object detection
+- OpenCV - drawing on the video frames
+- HTML, CSS, JS - the frontend UI (all inside the Python file, Flask serves it)
+- macOS `say` - text to speech, called through Python's subprocess module
 
 ---
 
-Built for **Virginia TSA Technosphere** — Software Development event.
+Built for Virginia TSA Technosphere.
