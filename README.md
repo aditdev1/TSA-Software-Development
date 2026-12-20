@@ -1,64 +1,52 @@
 # Guardian Eye v2.1
-Real-time object detection and accessibility system built for TSA Technosphere - Software Development.
 
-It uses your webcam to detect objects around you, figure out how far away they are, and warn you out loud if something is getting too close. We built it with visually impaired users in mind.
+Guardian Eye is a webcam-based computer vision prototype developed as a team project for the 2025–2026 TSA Software Development competition. The competition challenged students to remove barriers and improve accessibility for people with vision or hearing disabilities. Our project focuses on spatial awareness for people with visual impairments.
 
-**This only works on macOS.** The voice alerts use the built-in `say` command which is a Mac-only feature. Everything else will still run on other systems but there won't be any audio.
+## Features
 
----
+- Object detection using YOLO-World, with YOLOv8 fallback models.
+- Approximate distance estimation from bounding-box height and assumed object dimensions.
+- A nine-zone spatial grid for describing object locations.
+- Sliding-window motion analysis and heuristic collision and projectile warnings.
+- Prioritized spoken alerts, scene descriptions, and live detection statistics.
+- Browser-based camera interface served by Flask.
 
-## Requirements
+## Getting started
 
-- macOS
-- Python 3.9 or higher
-- Chrome (works best for the camera)
-- A webcam
-- Python packages:
+Use Python 3.10 or 3.11, a webcam, and a modern browser such as Chrome. macOS is recommended because spoken alerts use the system `say` command. Other operating systems may run the visual interface, but the built-in audio alerts require macOS.
 
-```bash
-pip install flask ultralytics opencv-python numpy
-```
-
----
-
-## How to run it
+Clone the repository and install dependencies in a virtual environment:
 
 ```bash
-python guardian_eye.py
+git clone https://github.com/aditdev1/TSA-Software-Development.git
+cd TSA-Software-Development
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python new_spatial_awareness.py
 ```
 
-Then go to `http://localhost:5001` in Chrome and allow camera access when it asks.
+Open http://localhost:5001 and grant camera permission. The first launch may download pretrained model weights and require an internet connection.
 
----
+| Key | Action |
+| --- | --- |
+| S | Request a scene description |
+| M | Toggle audio alerts |
 
-## What it does
+Run this prototype locally on a trusted network; the development server binds to all interfaces and is not intended for public deployment.
 
-- Detects 80+ types of objects using YOLO
-- Estimates how far away each object is using the size of its bounding box
-- Divides the camera view into a 3x3 grid so it knows where things are (left, right, ahead, etc.)
-- Tracks whether objects are moving toward you or away
-- Speaks out loud when something is getting close or is about to collide
-- Shows a live feed with labels, distances, and a zone map
+## Technology
 
----
+Python, Flask, Ultralytics YOLO, OpenCV, NumPy, HTML, CSS, JavaScript, and macOS text-to-speech.
 
-## Keyboard shortcuts
+## Development and contributions
 
-| Key | What it does |
-|-----|--------|
-| S | Describes the current scene out loud |
-| M | Mutes/unmutes voice alerts |
+This was a collaborative student project developed with AI-assisted programming. Adithya Kandasamy contributed to prototype development, including work on distance estimation and reducing excessive audio warnings. This repository contains a project version retained for portfolio reference, not necessarily the final competition submission.
 
----
+## Limitations
 
-## Stack
+Distance estimates are approximate and depend on camera calibration, object size, framing, and detection quality. Motion and collision warnings are heuristic and may miss hazards or produce false alerts. Performance depends on hardware and lighting. No validated accuracy or latency benchmark is claimed.
 
-- Python / Flask - backend and serving the app
-- Ultralytics YOLO - object detection
-- OpenCV - drawing on the video frames
-- HTML, CSS, JS - the frontend UI (all inside the Python file, Flask serves it)
-- macOS `say` - text to speech, called through Python's subprocess module
-
----
+Guardian Eye is an educational prototype, not a certified assistive device or a replacement for established mobility aids.
 
 Built for Virginia TSA Technosphere.
