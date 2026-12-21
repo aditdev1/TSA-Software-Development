@@ -13,7 +13,9 @@ Guardian Eye is a webcam-based computer vision prototype developed as a team pro
 
 ## Getting started
 
-Use Python 3.10 or 3.11, a webcam, and a modern browser such as Chrome. macOS is recommended because spoken alerts use the system `say` command. Other operating systems may run the visual interface, but the built-in audio alerts require macOS.
+**Platform requirement: macOS for full functionality.** Guardian Eye uses the native macOS `say` command for spoken alerts. The visual interface may run on Windows or Linux, but audio alerts are not supported there and those platforms have not been verified.
+
+Use Python 3.10 or 3.11, a webcam, and a modern browser such as Chrome.
 
 Clone the repository and install dependencies in a virtual environment:
 
