@@ -52,3 +52,15 @@ Distance estimates are approximate and depend on camera calibration, object size
 Guardian Eye is an educational prototype, not a certified assistive device or a replacement for established mobility aids.
 
 Built for Virginia TSA Technosphere.
+
+## Repository guide
+
+| File | Purpose |
+| --- | --- |
+| `new_spatial_awareness.py` | Current prototype entry point |
+| `spatial_awareness.py` | Earlier implementation retained for reference |
+| `requirements.txt` | Python dependencies |
+
+## Evaluation checklist
+
+For future experiments, record the model, hardware, lighting and test conditions. Compare estimated distances with measured distances and record missed detections, false alerts and alert latency. These are proposed tests, not completed benchmarks. Use controlled scenes rather than relying on the prototype for navigation.
